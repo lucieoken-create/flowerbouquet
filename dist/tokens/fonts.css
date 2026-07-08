@@ -1,0 +1,63 @@
+/* ============================================================
+   @font-face — antique specimen-book serifs
+   IM Fell types (17th-c. Fell revival) + EB Garamond (body)
+   These are Google Fonts substitutions chosen to evoke the
+   hand-set, engraved-catalogue feel of John Derian botanicals.
+   ============================================================ */
+
+/* IM Fell DW Pica — display / titles (aged, letterpress-y) */
+@font-face {
+  font-family: "IM Fell Pica";
+  src: url("../assets/fonts/IMFellDWPica-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell Pica";
+  src: url("../assets/fonts/IMFellDWPica-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* IM Fell DW Pica SC — small-caps titles / plate labels */
+@font-face {
+  font-family: "IM Fell Pica SC";
+  src: url("../assets/fonts/IMFellDWPicaSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* IM Fell English — botanical captions / annotations (italic-forward) */
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../assets/fonts/IMFellEnglish-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English";
+  src: url("../assets/fonts/IMFellEnglish-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* EB Garamond — body copy (variable weight + italic) */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-Variable.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-Italic-Variable.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}

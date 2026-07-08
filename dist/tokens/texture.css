@@ -1,0 +1,81 @@
+/* ============================================================
+   TEXTURE — aged-paper effect, CSS-only, toggleable.
+   Apply .paper-texture to any surface to add subtle warm
+   mottling + faint foxing spots. Remove the class (or set
+   --texture-strength: 0) for a clean solid surface.
+   No image files — layered gradients keep it portable.
+   ============================================================ */
+
+:root {
+  --texture-strength: 1; /* @kind other */ /* 0..1 multiplier */
+  --texture-spot: color-mix(in srgb, var(--ink-500) 24%, transparent);
+  --texture-spot-soft: color-mix(in srgb, var(--ink-500) 14%, transparent);
+  --texture-warm: color-mix(in srgb, var(--gold-600) 16%, transparent);
+  --texture-cool: color-mix(in srgb, var(--teal-700) 8%, transparent);
+}
+
+.paper-texture {
+  position: relative;
+  background-color: var(--surface-page);
+  background-image:
+    /* uneven warm + cool toning across the sheet (no-repeat) */
+    radial-gradient(130% 90% at 12% 8%, var(--texture-warm), transparent 55%),
+    radial-gradient(120% 100% at 88% 96%, var(--texture-cool), transparent 55%),
+    radial-gradient(90% 70% at 70% 22%, var(--texture-warm), transparent 60%),
+    /* soft foxing blotches (tiled, larger) */
+    radial-gradient(circle at 30% 40%, var(--texture-spot-soft) 0 5px, transparent 9px),
+    radial-gradient(circle at 78% 65%, var(--texture-spot-soft) 0 4px, transparent 8px),
+    /* crisp foxing speckle (tiled, small) */
+    radial-gradient(circle at 18% 22%, var(--texture-spot) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 62% 48%, var(--texture-spot) 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 84% 14%, var(--texture-spot) 0 1.5px, transparent 2.4px),
+    radial-gradient(circle at 42% 82%, var(--texture-spot) 0 1.2px, transparent 2px);
+  background-size:
+    100% 100%, 100% 100%, 100% 100%,
+    260px 240px, 320px 300px,
+    150px 150px, 190px 210px, 170px 160px, 210px 200px;
+  background-repeat:
+    no-repeat, no-repeat, no-repeat,
+    repeat, repeat,
+    repeat, repeat, repeat, repeat;
+  background-blend-mode: multiply;
+}
+
+/* Fine grain overlay — apply on ::after when you want extra tooth */
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(0.5 * var(--texture-strength));
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent 0 2px,
+      color-mix(in srgb, var(--ink-700) 3%, transparent) 2px 3px),
+    repeating-linear-gradient(90deg,
+      transparent 0 2px,
+      color-mix(in srgb, var(--ink-700) 2.5%, transparent) 2px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* Photographic aged-paper background — a real scanned-paper image.
+   Use .paper-photo instead of .paper-texture when you want the richer,
+   non-repeating look (needs assets/textures/paper-cream.png). */
+.paper-photo {
+  background-color: var(--surface-page);
+  background-image: url("../assets/textures/paper-cream.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Deckle / plate-mat framing: a thin double keyline like an
+   engraving border. Use .plate-frame on framed botanical images. */
+.plate-frame {
+  padding: var(--space-2);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-hair);
+  outline: 1px solid var(--line-soft);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-sm);
+}

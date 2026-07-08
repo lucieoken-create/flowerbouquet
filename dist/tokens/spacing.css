@@ -1,0 +1,52 @@
+/* ============================================================
+   SPACING, RADII, SHADOWS, BORDERS, MOTION
+   Restrained, print-forward. Small radii (matte paper, framed
+   plates), soft warm shadows rather than crisp UI shadows.
+   ============================================================ */
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-0: 0;
+  --space-1: 0.25rem;  /* 4  */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+
+  /* Radii — small; paper & framed plates are near-square */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-hair: 1px solid var(--line-hair);
+  --border-ink: 1.5px solid var(--line-ink);
+  --border-double: 3px double var(--line-ink);
+
+  /* Shadows — warm sepia, soft; like a mounted plate on a mat */
+  --shadow-xs: 0 1px 2px color-mix(in srgb, var(--ink-900) 8%, transparent);
+  --shadow-sm: 0 2px 6px color-mix(in srgb, var(--ink-900) 10%, transparent);
+  --shadow-md: 0 6px 18px color-mix(in srgb, var(--ink-900) 14%, transparent);
+  --shadow-lg: 0 14px 40px color-mix(in srgb, var(--ink-900) 18%, transparent);
+  /* Cut-out drop shadow for decoupage flowers on paper */
+  --shadow-cutout: 0 3px 5px color-mix(in srgb, var(--ink-900) 22%, transparent),
+                   0 10px 22px color-mix(in srgb, var(--ink-900) 16%, transparent);
+
+  /* Motion — gentle, no bounce; like a page settling */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --ease-inout: cubic-bezier(0.45, 0, 0.2, 1); /* @kind other */
+  --dur-fast: 140ms; /* @kind other */
+  --dur-med: 260ms; /* @kind other */
+  --dur-slow: 460ms; /* @kind other */
+
+  /* Layout */
+  --measure: 66ch;         /* comfortable reading measure */
+  --container: 1120px;
+}

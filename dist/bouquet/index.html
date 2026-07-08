@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Bouquet of Borrowed Wisdom</title>
+
+<!-- Brand tokens + fonts (relative to this file). -->
+<link rel="stylesheet" href="../styles.css">
+
+<style>
+  /* ---- To change the sayings, edit the QUOTES list in the script below. ---- */
+  html, body { margin: 0; }
+  a { color: var(--link); } a:hover { color: var(--link-hover); }
+
+  .jd-stage {
+    min-height: 100vh; box-sizing: border-box; color: var(--ink-900);
+    font-family: var(--font-body);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 44px 24px 28px; overflow: hidden;
+  }
+
+  /* Cream book-label masthead */
+  .jd-label {
+    background: var(--paper-100); border: 1.5px solid var(--ink-700);
+    box-shadow: var(--shadow-sm); padding: 26px 52px 28px;
+    text-align: center; max-width: 600px;
+  }
+  .jd-label-eyebrow { font-family: var(--font-display-sc); letter-spacing: .18em; font-size: 12px; color: var(--accent); }
+  .jd-label-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.1rem,4.4vw,3.3rem); line-height: 1.04; margin: 10px 0 0; }
+  .jd-label-dash { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px auto; max-width: 190px; color: var(--ink-500); }
+  .jd-label-dash span { flex: 1; border-top: 1px solid var(--line-hair); }
+  .jd-label-dash b { font-family: var(--font-display); font-weight: 400; font-size: 1rem; }
+  .jd-label-sub { font-family: var(--font-caption); font-style: italic; color: var(--ink-500); font-size: 1.05rem; margin: 0; }
+
+  .jd-body { position: relative; flex: 1; width: 100%; max-width: 1040px; display: flex; align-items: flex-end; justify-content: center; }
+  .jd-sprig { position: absolute; bottom: 4%; width: 230px; opacity: .8; filter: drop-shadow(0 3px 5px rgba(43,33,23,.18)); pointer-events: none; }
+  .jd-sprig-l { left: 2%; transform: rotate(-8deg); }
+  .jd-sprig-r { right: 2%; transform: scaleX(-1) rotate(-6deg); }
+
+  .jd-posy { position: relative; width: 760px; height: 460px; max-width: 92vw; }
+  .jd-posy > button { position: absolute; transform: translateX(-50%); background: none; border: none; padding: 0; cursor: pointer; transition: opacity 260ms var(--ease-soft); }
+  .jd-posy > button > img { display: block; transform-origin: center bottom; filter: drop-shadow(0 3px 5px rgba(43,33,23,.26)) drop-shadow(0 12px 22px rgba(43,33,23,.18)); transition: transform 260ms var(--ease-soft); }
+  .jd-posy > button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-sm); }
+  .jd-posy > button:nth-of-type(1) { left: 50%; bottom: 6%; z-index: 6; } .jd-posy > button:nth-of-type(1) > img { height: 320px; transform: rotate(0deg); }
+  .jd-posy > button:nth-of-type(2) { left: 31%; bottom: 12%; z-index: 4; } .jd-posy > button:nth-of-type(2) > img { height: 258px; transform: rotate(-16deg); }
+  .jd-posy > button:nth-of-type(3) { left: 69%; bottom: 12%; z-index: 4; } .jd-posy > button:nth-of-type(3) > img { height: 262px; transform: rotate(15deg); }
+  .jd-posy > button:nth-of-type(4) { left: 40%; bottom: 3%; z-index: 5; } .jd-posy > button:nth-of-type(4) > img { height: 226px; transform: rotate(-7deg); }
+  .jd-posy > button:nth-of-type(5) { left: 60%; bottom: 3%; z-index: 5; } .jd-posy > button:nth-of-type(5) > img { height: 232px; transform: rotate(9deg); }
+  .jd-posy > button:nth-of-type(6) { left: 20%; bottom: 22%; z-index: 2; } .jd-posy > button:nth-of-type(6) > img { height: 210px; transform: rotate(-26deg); }
+  .jd-posy > button:nth-of-type(7) { left: 80%; bottom: 22%; z-index: 2; } .jd-posy > button:nth-of-type(7) > img { height: 214px; transform: rotate(24deg); }
+  .jd-posy > button[data-sel="true"] { z-index: 99; }
+  .jd-posy[data-active="true"] > button[data-sel="false"] { opacity: .42; }
+  @keyframes jd-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+  .jd-posy:not([data-active="true"]) > button > img { animation: jd-sway 6s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) { .jd-posy > button > img { animation: none !important; } }
+
+  .jd-quote { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200; pointer-events: none; }
+  .jd-card { background: var(--surface-raised); border: 1px solid var(--line-hair); outline: 1px solid var(--line-soft); outline-offset: 5px; box-shadow: var(--shadow-lg); border-radius: var(--radius-xs); padding: 34px 44px; max-width: 520px; max-height: 74vh; overflow: auto; text-align: center; pointer-events: auto; }
+  .jd-tag { display: inline-flex; font-family: var(--font-display-sc); font-size: .72rem; letter-spacing: .12em; padding: 5px 11px 4px; border-radius: var(--radius-pill); color: var(--paper-100); background: var(--poppy-500); margin-bottom: 16px; }
+  .jd-q { font-family: var(--font-caption); font-style: italic; line-height: 1.32; color: var(--ink-900); margin: 0; text-wrap: pretty; }
+  .jd-q[data-size="lg"] { font-size: clamp(1.6rem,3.1vw,2.15rem); }
+  .jd-q[data-size="md"] { font-size: clamp(1.4rem,2.5vw,1.7rem); }
+  .jd-q[data-size="sm"] { font-size: clamp(1.2rem,2vw,1.4rem); }
+  .jd-q[data-size="xs"] { font-size: clamp(1rem,1.7vw,1.15rem); }
+  .jd-hr { max-width: 120px; margin: 20px auto 12px; border-top: 1px solid var(--line-hair); }
+  .jd-who { font-family: var(--font-display-sc); letter-spacing: .08em; font-size: 1rem; color: var(--ink-700); }
+  .jd-src { font-family: var(--font-caption); font-style: italic; font-size: .85rem; color: var(--ink-300); margin-top: 2px; }
+  .jd-close { margin-top: 20px; background: none; border: none; cursor: pointer; font-family: var(--font-caption); font-style: italic; font-size: .9rem; color: var(--ink-500); }
+  .jd-close:hover { color: var(--link-hover); }
+
+  @media (max-width: 680px) {
+    .jd-stage { padding: 26px 14px 18px; }
+    .jd-label { padding: 20px 26px 22px; max-width: 92vw; }
+    .jd-sprig { display: none; }
+    .jd-posy { transform: scale(.6); transform-origin: bottom center; }
+    .jd-card { padding: 22px 20px; max-width: 90vw; }
+  }
+  @media (max-width: 420px) { .jd-posy { transform: scale(.46); transform-origin: bottom center; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+// ============================================================
+//  EDIT YOUR SAYINGS HERE. Each: { text, who, source? }
+// ============================================================
+const QUOTES = [
+  { text: "Move as far as you can as much as you can", who: "Anthony Bourdain", source: "No Reservations, 2012" },
+  { text: "What a privilege it is to yearn for your own memories", who: "Unknown" },
+  { text: "You have everything you already need already in you", who: "Lucy Blakiston & Bel Hawkins", source: "Make It Make Sense" },
+  { text: "Walking is the only thing that makes sense anymore\u2026 while we walk, we leave ourselves\u2026 we're walking to keep falling in love with being alive. Isn't that the biggest reprieve from the chaos of modern living there is?", who: "Lucy Blakiston & Bel Hawkins", source: "Make It Make Sense" },
+  { text: "Do it or do not, you will regret both", who: "S\u00f8ren Kierkegaard", source: "Either/Or" },
+  { text: "Open your heart to the world as you have opened it to me, and you will find every reason to keep living in it", who: "Faye", source: "God of War Ragnar\u00f6k" },
+  { text: "A person needs three things to be happy: something to do, someone to love, and something to look forward to.", who: "Tom Bodett" },
+  { text: "Fleeting or forever, I am grateful", who: "Unknown" },
+  { text: "Sell your cleverness and buy bewilderment. Cleverness is mere opinion. Bewilderment brings intuitive knowledge.", who: "Rumi" },
+  { text: "Where there is love, nothing is too much trouble\u2026 and there is always time.", who: "\u02bbAbdu'l-Bah\u00e1" },
+  { text: "Nothing in the world can take the place of persistence. Talent will not; nothing is more common than unsuccessful men with talent. Genius will not; unrewarded genius is almost a proverb. Education will not; the world is full of educated derelicts. Persistence and determination alone are omnipotent.", who: "Calvin Coolidge" },
+  { text: "What is strange to us today will not be tomorrow.", who: "Unknown" },
+  { text: "Live your life as if everything is working out in your favor.", who: "Rumi", source: "attributed" },
+  { text: "How little we know of ourselves at any moment; how distinctly human that is.", who: "Carmen Maria Machado" },
+  { text: "It is through each other that we come to know ourselves.", who: "Tucker Lieberman" },
+  { text: "We love to think that someday we shall be better, but in the meantime, we carry on. Progress is such a comforting word, so reassuring, a word with which we hypnotize ourselves. The thing which IS, cannot become something different.", who: "Jiddu Krishnamurti" },
+  { text: "Take a gamble that love exists, and do a loving act.", who: "Sister Calder\u00f3n", source: "Red Dead Redemption 2" },
+];
+
+// Seven blooms in the posy (any file name from ../assets/flowers/, without .png).
+const BLOOMS = [
+  { flower: "rose-coral-stem",  family: "Rosa" },
+  { flower: "poppy-white-dark", family: "Papaver" },
+  { flower: "rose-crimson",     family: "Rosa" },
+  { flower: "peony-mauve",      family: "Paeonia" },
+  { flower: "tulips-maroon",    family: "Tulipa" },
+  { flower: "poppy-blue",       family: "Papaver" },
+  { flower: "peony-blush",      family: "Paeonia" },
+];
+
+const ASSETS = "../assets/";
+
+function shuffle(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function sizeFor(t) { const n = t.length; return n <= 70 ? "lg" : n <= 150 ? "md" : n <= 260 ? "sm" : "xs"; }
+
+function Bouquet() {
+  const [sel, setSel] = React.useState(null);
+  const [ptr, setPtr] = React.useState(null);
+  const order = React.useRef(shuffle(QUOTES.length)).current;
+  const active = sel !== null && ptr !== null ? { ...QUOTES[order[ptr]], family: BLOOMS[sel].family } : null;
+
+  function touch(i) {
+    if (sel === i) { setSel(null); return; }
+    setPtr((p) => (p == null ? 0 : (p + 1) % QUOTES.length));
+    setSel(i);
+  }
+
+  return (
+    <div className="jd-stage paper-photo">
+      <header className="jd-label">
+        <div className="jd-label-eyebrow">SMALL CURIOSITIES &middot; GATHERED BY HAND</div>
+        <h1 className="jd-label-title">A Bouquet of Borrowed Wisdom</h1>
+        <div className="jd-label-dash"><span /><b>&#10087;</b><span /></div>
+        <p className="jd-label-sub">Touch a bloom, and take a quote with you.</p>
+      </header>
+
+      <div className="jd-body">
+        <img className="jd-sprig jd-sprig-l" src={ASSETS + "leaves/sprig-branch.png"} alt="" />
+        <img className="jd-sprig jd-sprig-r" src={ASSETS + "leaves/sprig-vine.png"} alt="" />
+
+        <div className="jd-posy" data-active={sel !== null ? "true" : "false"}>
+          {BLOOMS.map((b, i) => (
+            <button key={i} data-sel={sel === i ? "true" : "false"} onClick={() => touch(i)} aria-label="Draw a saying">
+              <img src={ASSETS + "flowers/" + b.flower + ".png"} alt={b.family} />
+            </button>
+          ))}
+
+          {active && (
+            <div className="jd-quote">
+              <div className="jd-card">
+                <div className="jd-tag">{active.family}</div>
+                <blockquote className="jd-q" data-size={sizeFor(active.text)}>&#8220;{active.text}&#8221;</blockquote>
+                <div className="jd-hr" />
+                <div className="jd-who">{active.who}</div>
+                {active.source && <div className="jd-src">{active.source}</div>}
+                <button className="jd-close" onClick={() => setSel(null)}>&#10088; another bloom &#10089;</button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Bouquet />);
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* ============================================================
+   COLORS — drawn from hand-colored 18th/19th-c. botanical plates
+   Warm aged paper, sepia ink, and the muted-rich pigments of
+   hand-tinted engravings (poppy coral, dusty rose, faded teal,
+   mustard gold, sage & bottle green, wine plum).
+   Base palette first; semantic aliases below.
+   ============================================================ */
+
+:root {
+  /* ---- Paper / neutrals (warm, aged) ---- */
+  --paper-100: #faf4e6;   /* brightest deckle edge */
+  --paper-200: #f4ecd8;   /* default page cream */
+  --paper-300: #ece0c6;   /* toned paper */
+  --paper-400: #e0d0af;   /* aged / shadowed paper */
+  --paper-500: #cdb98f;   /* deep parchment */
+
+  /* ---- Ink / sepia line-work ---- */
+  --ink-900: #2b2117;     /* darkest engraving ink / text */
+  --ink-700: #453423;     /* sepia brown */
+  --ink-500: #6b5237;     /* faded ink */
+  --ink-300: #967a55;     /* light annotation ink */
+
+  /* ---- Pigments (hand-tinted) ---- */
+  --poppy-600: #a8341d;   /* deep poppy red */
+  --poppy-500: #c8442a;   /* poppy coral */
+  --poppy-400: #d96b45;   /* warm coral-orange */
+
+  --rose-600:  #b45f6d;   /* deep dusty rose */
+  --rose-500:  #cf8593;   /* dusty pink */
+  --rose-400:  #e3aab2;   /* pale petal pink */
+  --rose-200:  #f0d2d3;   /* blush wash */
+
+  --gold-600:  #b8862f;   /* antique gold */
+  --gold-500:  #d3a441;   /* mustard yellow */
+  --gold-400:  #e2c069;   /* pale straw */
+
+  --teal-700:  #2f5551;   /* bottle teal */
+  --teal-500:  #3e6e6b;   /* faded teal */
+  --teal-400:  #6e938f;   /* dusty aqua */
+
+  --sage-700:  #3a4a34;   /* deep bottle-green leaf */
+  --sage-500:  #6f7f52;   /* sage / stem green */
+  --sage-400:  #97a473;   /* pale sage */
+
+  --plum-600:  #6f3446;   /* wine plum */
+  --plum-500:  #8c4a5c;   /* faded plum */
+
+  /* ---- Fixed ---- */
+  --white: #fffdf7;
+  --black: #1a140d;
+}
+
+/* ============================================================
+   SEMANTIC ALIASES — reference these in components
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --surface-page:    var(--paper-200);
+  --surface-raised:  var(--paper-100);
+  --surface-sunken:  var(--paper-300);
+  --surface-card:    var(--paper-100);
+  --surface-inverse: var(--teal-700);
+
+  /* Text */
+  --text-strong:  var(--ink-900);
+  --text-body:    var(--ink-700);
+  --text-muted:   var(--ink-500);
+  --text-faint:   var(--ink-300);
+  --text-on-dark: var(--paper-100);
+  --text-caption: var(--ink-500);
+
+  /* Accents (primary = poppy) */
+  --accent:          var(--poppy-500);
+  --accent-strong:   var(--poppy-600);
+  --accent-soft:     var(--poppy-400);
+  --accent-rose:     var(--rose-500);
+  --accent-gold:     var(--gold-500);
+  --accent-teal:     var(--teal-500);
+  --accent-sage:     var(--sage-500);
+  --accent-plum:     var(--plum-500);
+
+  /* Lines / borders / hairlines (engraving feel) */
+  --line-ink:    var(--ink-700);
+  --line-hair:   color-mix(in srgb, var(--ink-500) 45%, transparent);
+  --line-soft:   color-mix(in srgb, var(--ink-500) 22%, transparent);
+
+  /* Interactive states */
+  --link:        var(--poppy-600);
+  --link-hover:  var(--plum-600);
+  --focus-ring:  color-mix(in srgb, var(--teal-500) 60%, transparent);
+
+  /* Darker surface themes (for inverse sections) */
+  --theme-teal-bg:   var(--teal-700);
+  --theme-rose-bg:   var(--rose-600);
+  --theme-parch-bg:  var(--paper-500);
+  --theme-forest-bg: var(--sage-700);
+}
+
+/* Dark / inverse surface scope — flip text tokens */
+[data-surface="dark"],
+.surface-dark {
+  --text-strong: var(--paper-100);
+  --text-body:   var(--paper-200);
+  --text-muted:  color-mix(in srgb, var(--paper-200) 70%, transparent);
+  --line-hair:   color-mix(in srgb, var(--paper-100) 30%, transparent);
+  --surface-card: color-mix(in srgb, var(--paper-100) 8%, transparent);
+}

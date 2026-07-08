@@ -1,0 +1,50 @@
+/* ============================================================
+   TYPOGRAPHY — antique specimen-book serifs (no script)
+   Display: IM Fell Pica (+ SC for plate labels)
+   Caption: IM Fell English (italic-forward botanical notes)
+   Body:    EB Garamond
+   ============================================================ */
+
+:root {
+  /* Families */
+  --font-display: "IM Fell Pica", "IM Fell English", Georgia, serif;
+  --font-display-sc: "IM Fell Pica SC", "IM Fell Pica", Georgia, serif;
+  --font-caption: "IM Fell English", "IM Fell Pica", Georgia, serif;
+  --font-body: "EB Garamond", "IM Fell English", Georgia, serif;
+
+  /* Type scale — generous, print-like (1.25 major-third-ish) */
+  --text-2xs: 0.75rem;   /* 12px  fine print / plate numbers */
+  --text-xs:  0.8125rem; /* 13px  captions */
+  --text-sm:  0.9375rem; /* 15px  small body */
+  --text-md:  1.0625rem; /* 17px  body default */
+  --text-lg:  1.3125rem; /* 21px  lead / large body */
+  --text-xl:  1.75rem;   /* 28px  subhead */
+  --text-2xl: 2.375rem;  /* 38px  section title */
+  --text-3xl: 3.25rem;   /* 52px  page title */
+  --text-4xl: 4.5rem;    /* 72px  display */
+  --text-5xl: 6rem;      /* 96px  hero specimen */
+
+  /* Line heights */
+  --leading-tight: 1.08;
+  --leading-snug:  1.22;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.66;
+
+  /* Letter spacing */
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.14em;   /* small-caps plate labels */
+
+  /* Weights (EB Garamond is variable) */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+/* ---- Base element defaults (opt-in via .prose or global reset) ---- */
+:root {
+  --body-font-size: var(--text-md);
+  --body-line-height: var(--leading-relaxed);
+}
