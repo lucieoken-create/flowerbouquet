@@ -33,22 +33,27 @@
   .jd-label-dash b { font-family: var(--font-display); font-weight: 400; font-size: 1rem; }
   .jd-label-sub { font-family: var(--font-caption); font-style: italic; color: var(--ink-500); font-size: 1.05rem; margin: 0; }
 
-  .jd-body { position: relative; flex: 1; width: 100%; max-width: 1040px; display: flex; align-items: flex-end; justify-content: center; }
+  .jd-body { position: relative; flex: 0 0 auto; width: 100%; max-width: 1040px; display: flex; align-items: flex-end; justify-content: center; }
   .jd-sprig { position: absolute; bottom: 4%; width: 230px; opacity: .8; filter: drop-shadow(0 3px 5px rgba(43,33,23,.18)); pointer-events: none; }
   .jd-sprig-l { left: 2%; transform: rotate(-8deg); }
   .jd-sprig-r { right: 2%; transform: scaleX(-1) rotate(-6deg); }
 
-  .jd-posy { position: relative; width: 760px; height: 460px; max-width: 92vw; }
+  /* One variable sizes the whole bouquet. It shrinks to fit the narrower
+     of: an intrinsic 380px, the viewport width (46vw keeps the 2:1 posy
+     ratio), or the leftover height under the masthead. Every bloom below
+     is a fraction of it, so the arrangement scales as one piece — no
+     transform, which also keeps the quote card full-size on mobile. */
+  .jd-posy { position: relative; --H: min(380px, 46vw, calc(100vh - 340px)); width: min(760px, 92vw); height: var(--H); }
   .jd-posy > button { position: absolute; transform: translateX(-50%); background: none; border: none; padding: 0; cursor: pointer; transition: opacity 260ms var(--ease-soft); }
   .jd-posy > button > img { display: block; transform-origin: center bottom; filter: drop-shadow(0 3px 5px rgba(43,33,23,.26)) drop-shadow(0 12px 22px rgba(43,33,23,.18)); transition: transform 260ms var(--ease-soft); }
   .jd-posy > button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-sm); }
-  .jd-posy > button:nth-of-type(1) { left: 50%; bottom: 6%; z-index: 6; } .jd-posy > button:nth-of-type(1) > img { height: 320px; transform: rotate(0deg); }
-  .jd-posy > button:nth-of-type(2) { left: 31%; bottom: 12%; z-index: 4; } .jd-posy > button:nth-of-type(2) > img { height: 258px; transform: rotate(-16deg); }
-  .jd-posy > button:nth-of-type(3) { left: 69%; bottom: 12%; z-index: 4; } .jd-posy > button:nth-of-type(3) > img { height: 262px; transform: rotate(15deg); }
-  .jd-posy > button:nth-of-type(4) { left: 40%; bottom: 3%; z-index: 5; } .jd-posy > button:nth-of-type(4) > img { height: 226px; transform: rotate(-7deg); }
-  .jd-posy > button:nth-of-type(5) { left: 60%; bottom: 3%; z-index: 5; } .jd-posy > button:nth-of-type(5) > img { height: 232px; transform: rotate(9deg); }
-  .jd-posy > button:nth-of-type(6) { left: 20%; bottom: 22%; z-index: 2; } .jd-posy > button:nth-of-type(6) > img { height: 210px; transform: rotate(-26deg); }
-  .jd-posy > button:nth-of-type(7) { left: 80%; bottom: 22%; z-index: 2; } .jd-posy > button:nth-of-type(7) > img { height: 214px; transform: rotate(24deg); }
+  .jd-posy > button:nth-of-type(1) { left: 50%; bottom: 6%; z-index: 6; } .jd-posy > button:nth-of-type(1) > img { height: calc(var(--H) * .842); transform: rotate(0deg); }
+  .jd-posy > button:nth-of-type(2) { left: 31%; bottom: 12%; z-index: 4; } .jd-posy > button:nth-of-type(2) > img { height: calc(var(--H) * .679); transform: rotate(-16deg); }
+  .jd-posy > button:nth-of-type(3) { left: 69%; bottom: 12%; z-index: 4; } .jd-posy > button:nth-of-type(3) > img { height: calc(var(--H) * .689); transform: rotate(15deg); }
+  .jd-posy > button:nth-of-type(4) { left: 40%; bottom: 3%; z-index: 5; } .jd-posy > button:nth-of-type(4) > img { height: calc(var(--H) * .595); transform: rotate(-7deg); }
+  .jd-posy > button:nth-of-type(5) { left: 60%; bottom: 3%; z-index: 5; } .jd-posy > button:nth-of-type(5) > img { height: calc(var(--H) * .611); transform: rotate(9deg); }
+  .jd-posy > button:nth-of-type(6) { left: 20%; bottom: 22%; z-index: 2; } .jd-posy > button:nth-of-type(6) > img { height: calc(var(--H) * .553); transform: rotate(-26deg); }
+  .jd-posy > button:nth-of-type(7) { left: 80%; bottom: 22%; z-index: 2; } .jd-posy > button:nth-of-type(7) > img { height: calc(var(--H) * .563); transform: rotate(24deg); }
   .jd-posy > button[data-sel="true"] { z-index: 99; }
   .jd-posy[data-active="true"] > button[data-sel="false"] { opacity: .42; }
   @keyframes jd-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
@@ -56,7 +61,7 @@
   @media (prefers-reduced-motion: reduce) { .jd-posy > button > img { animation: none !important; } }
 
   .jd-quote { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200; pointer-events: none; }
-  .jd-card { background: var(--surface-raised); border: 1px solid var(--line-hair); outline: 1px solid var(--line-soft); outline-offset: 5px; box-shadow: var(--shadow-lg); border-radius: var(--radius-xs); padding: 34px 44px; max-width: 520px; max-height: 74vh; overflow: auto; text-align: center; pointer-events: auto; }
+  .jd-card { box-sizing: border-box; background: var(--surface-raised); border: 1px solid var(--line-hair); outline: 1px solid var(--line-soft); outline-offset: 5px; box-shadow: var(--shadow-lg); border-radius: var(--radius-xs); padding: 34px 44px; max-width: 520px; max-height: 74vh; overflow: auto; text-align: center; pointer-events: auto; }
   .jd-tag { display: inline-flex; font-family: var(--font-display-sc); font-size: .72rem; letter-spacing: .12em; padding: 5px 11px 4px; border-radius: var(--radius-pill); color: var(--paper-100); background: var(--poppy-500); margin-bottom: 16px; }
   .jd-q { font-family: var(--font-caption); font-style: italic; line-height: 1.32; color: var(--ink-900); margin: 0; text-wrap: pretty; }
   .jd-q[data-size="lg"] { font-size: clamp(1.6rem,3.1vw,2.15rem); }
@@ -70,13 +75,13 @@
   .jd-close:hover { color: var(--link-hover); }
 
   @media (max-width: 680px) {
-    .jd-stage { padding: 26px 14px 18px; }
+    .jd-stage { padding: 26px 14px 18px; justify-content: center; }
     .jd-label { padding: 20px 26px 22px; max-width: 92vw; }
     .jd-sprig { display: none; }
-    .jd-posy { transform: scale(.6); transform-origin: bottom center; }
+    /* Bouquet now scales via --H; the card floats centered on the viewport. */
+    .jd-quote { position: fixed; }
     .jd-card { padding: 22px 20px; max-width: 90vw; }
   }
-  @media (max-width: 420px) { .jd-posy { transform: scale(.46); transform-origin: bottom center; } }
 </style>
 </head>
 <body>
