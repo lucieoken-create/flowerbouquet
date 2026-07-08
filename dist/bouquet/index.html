@@ -60,7 +60,7 @@
   .jd-posy:not([data-active="true"]) > button > img { animation: jd-sway 6s ease-in-out infinite alternate; }
   @media (prefers-reduced-motion: reduce) { .jd-posy > button > img { animation: none !important; } }
 
-  .jd-quote { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200; pointer-events: none; }
+  .jd-quote { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200; }
   .jd-card { box-sizing: border-box; background: var(--surface-raised); border: 1px solid var(--line-hair); outline: 1px solid var(--line-soft); outline-offset: 5px; box-shadow: var(--shadow-lg); border-radius: var(--radius-xs); padding: 34px 44px; max-width: 520px; max-height: 74vh; overflow: auto; text-align: center; pointer-events: auto; }
   .jd-tag { display: inline-flex; font-family: var(--font-display-sc); font-size: .72rem; letter-spacing: .12em; padding: 5px 11px 4px; border-radius: var(--radius-pill); color: var(--paper-100); background: var(--poppy-500); margin-bottom: 16px; }
   .jd-q { font-family: var(--font-caption); font-style: italic; line-height: 1.32; color: var(--ink-900); margin: 0; text-wrap: pretty; }
@@ -168,8 +168,8 @@ function Bouquet() {
           ))}
 
           {active && (
-            <div className="jd-quote">
-              <div className="jd-card">
+            <div className="jd-quote" onClick={() => setSel(null)}>
+              <div className="jd-card" onClick={(e) => e.stopPropagation()}>
                 <div className="jd-tag">{active.family}</div>
                 <blockquote className="jd-q" data-size={sizeFor(active.text)}>&#8220;{active.text}&#8221;</blockquote>
                 <div className="jd-hr" />
